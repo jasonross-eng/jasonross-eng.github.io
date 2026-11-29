@@ -93,6 +93,8 @@
       }
     }
   };
+  // A second Slides or Canva box (same links accepted, its own link and button, saved as sl2_<grade>).
+  EMB.sl2 = Object.assign({}, EMB.sl, { title: 'Slides or Canva 2', def: 'Slides 2' });
   TB.EMB = EMB;
   const EMB_KEYS = Object.keys(EMB);
   function embGet(k) { try { const v = JSON.parse(store.get(k + '_' + TB.grade, 'null')); if (v && typeof v === 'object') return { on: !!v.on, url: String(v.url || ''), label: String(v.label || '') }; } catch (e) {} return { on: false, url: '', label: '' }; }
