@@ -646,6 +646,7 @@
     pic.style.display = bgImg ? '' : 'none'; pic.style.backgroundImage = bgImg ? 'url("' + bgImg + '")' : '';
     pic.classList.toggle('on', bgPicOn);
     $('bgRemove').style.display = bgImg ? '' : 'none';
+    $('bgAll').style.display = bgImg ? '' : 'none';
   }
   function setPic(on) { bgPicOn = on && !!bgImg; store.set('bgpic_' + TB.grade, bgPicOn ? 1 : 0); paintBg(); }
   function loadPic(file) {
@@ -677,12 +678,21 @@
     const sw = document.createElement('button'); sw.className = 'swatch pic'; sw.id = 'bgPicSw'; sw.title = 'My picture'; sw.setAttribute('aria-label', 'My picture');
     sw.onclick = () => setPic(true); pick.appendChild(sw);
     const row = document.createElement('div'); row.className = 'wide';
-    row.innerHTML = '<button class="tool" id="bgUpload">Upload picture</button><button class="tool" id="bgRemove">Remove picture</button><input type="file" id="bgFile" accept="image/*" hidden>';
+    row.innerHTML = '<button class="tool" id="bgUpload">Upload picture</button><button class="tool" id="bgRemove">Remove picture</button><button class="tool" id="bgAll">Use for all grades</button><input type="file" id="bgFile" accept="image/*" hidden>';
     pick.appendChild(row);
     const note = document.createElement('p'); note.className = 'note'; note.id = 'bgNote'; pick.appendChild(note);
     $('bgUpload').onclick = () => $('bgFile').click();
     $('bgFile').onchange = e => { loadPic(e.target.files[0]); e.target.value = ''; };
     $('bgRemove').onclick = async () => { bgImg = ''; await imgStore.del('bgimg_' + TB.grade); $('bgNote').textContent = ''; setPic(false); };
+    // Copies this grade's picture to every grade tab and turns it on there. Each grade can still change or remove its own later.
+    $('bgAll').onclick = async () => {
+      if (!bgImg) return;
+      const data = bgImg; let ok = true;
+      for (const [g] of TB.GRADES) { if (!(await imgStore.set('bgimg_' + g, data))) ok = false; store.set('bgpic_' + g, 1); }
+      setPic(true);
+      $('bgNote').textContent = ok ? 'This picture is now the background for every grade, on this board only.' : 'Some grades could not be saved (board storage is full).';
+      toast(ok ? 'Picture set for all grades' : 'Could not save for every grade');
+    };
   })();
   const BG_DEFAULT = BGS.findIndex(b => b[0] === 'Black + purple');
   async function loadBg() {
