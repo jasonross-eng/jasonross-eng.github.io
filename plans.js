@@ -178,5 +178,94 @@ const PLANS = [
         ]
       }
     }
+  },
+  {
+    week: "2026-11-30",
+    grades: {
+      // ---------- 1st grade ----------
+      "1": {
+        clarity: {
+          will: "",
+          so:   "",
+          know: ""
+        },
+        items: [
+          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
+          { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
+          { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
+          { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
+          { label: "Classroom",          type: "link",  url: "https://classroom.google.com", icon: "icons/classroom.png" },
+          { label: "TapLights",          type: "link",  url: "https://sites.google.com/plsd.us/taplights-pkc/home", icon: "icons/taplights.png" },
+          { label: "Wiggle Pals",        type: "link",  url: "https://sites.google.com/plsd.us/wigglepals/home", icon: "icons/wigglepals.png" }
+        ]
+      },
+      // ---------- 2nd grade ----------
+      "2": {
+        clarity: {
+          will: "",
+          so:   "",
+          know: ""
+        },
+        items: [
+          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
+          { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
+          { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
+          { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
+          { label: "Classroom",          type: "link",  url: "https://classroom.google.com", icon: "icons/classroom.png" },
+          { label: "TapLights",          type: "link",  url: "https://sites.google.com/plsd.us/taplights-pkc/home", icon: "icons/taplights.png" },
+          { label: "Wiggle Pals",        type: "link",  url: "https://sites.google.com/plsd.us/wigglepals/home", icon: "icons/wigglepals.png" }
+        ]
+      },
+      // ---------- 3rd grade ----------
+      "3": {
+        clarity: {
+          will: "define AI and decide if everyday devices and apps use it",
+          so:   "spot smart technology around me and its good and bad sides",
+          know: "I can explain \"artificial intelligence\" and name one AI help and one problem."
+        },
+        items: [
+          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
+          { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
+          { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
+          { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
+          { label: "Classroom",          type: "link",  url: "https://classroom.google.com", icon: "icons/classroom.png" },
+          { label: "TapLights",          type: "link",  url: "https://sites.google.com/plsd.us/taplights-pkc/home", icon: "icons/taplights.png" },
+          { label: "Wiggle Pals",        type: "link",  url: "https://sites.google.com/plsd.us/wigglepals/home", icon: "icons/wigglepals.png" }
+        ]
+      },
+      // ---------- 4th grade ----------
+      "4": {
+        clarity: {
+          will: "",
+          so:   "",
+          know: ""
+        },
+        items: [
+          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
+          { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
+          { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
+          { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
+          { label: "Classroom",          type: "link",  url: "https://classroom.google.com", icon: "icons/classroom.png" },
+          { label: "TapLights",          type: "link",  url: "https://sites.google.com/plsd.us/taplights-pkc/home", icon: "icons/taplights.png" },
+          { label: "Wiggle Pals",        type: "link",  url: "https://sites.google.com/plsd.us/wigglepals/home", icon: "icons/wigglepals.png" }
+        ]
+      },
+      // ---------- Specials ----------
+      "sp": {
+        clarity: {
+          will: "",
+          so:   "",
+          know: ""
+        },
+        items: [
+          { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
+          { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
+          { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
+          { label: "Classroom",          type: "link",  url: "https://classroom.google.com", icon: "icons/classroom.png" },
+          { label: "TapLights",          type: "link",  url: "https://sites.google.com/plsd.us/taplights-pkc/home", icon: "icons/taplights.png" },
+          { label: "Wiggle Pals",        type: "link",  url: "https://sites.google.com/plsd.us/wigglepals/home", icon: "icons/wigglepals.png" }
+        ]
+      }
+    }
   }
 ];

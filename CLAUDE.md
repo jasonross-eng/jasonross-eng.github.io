@@ -78,6 +78,7 @@ All five came with the copied board. Remove or replace as asked.
 - Week of Nov 9, 2026: all four grades have the same list (Typing Club first, link to typingclub.com with the teacher's own icon, then the copied Teach Your Monster, Login Practice, Classroom, TapLights, then Wiggle Pals, a link the teacher added, with the teacher's own icon) and blank Teacher Clarity words.
 - Week of Nov 16, 2026: all four grades review the quarter with Thanksgiving pixel art (link "Thanksgiving Review" to the teacher's Google Site, first in every list, then the Nov 9 buttons carried forward). Teacher Clarity written for all four grades; the teacher may reword them.
 - Specials tab added Nov 16, 2026: its list for that week is the carried-forward buttons without Thanksgiving Review, clarity blank. The teacher has not said yet what Specials does.
+- Week of Nov 30, 2026: Nov 16 buttons carried forward for every grade (Thanksgiving Review still first in 1st to 4th; drop it if the teacher says). 3rd grade clarity is the AI lesson (teacher's words, shortened so each box fits on the projector: about 3 lines max at 1920x1080, 2 at 1280x720); the other grades' clarity is blank until the teacher sends it.
 - That list came with the copied board. The teacher will say what goes on each grade.
 
 ## Teacher Clarity each week
