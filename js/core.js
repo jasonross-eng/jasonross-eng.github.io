@@ -363,8 +363,8 @@
 
   let lastKnownDay = TB.dayKey(new Date());
   TB.todayKey = () => TB.dayKey(new Date());
-  // On Sunday the board already opens to the coming week (teacher asked), so last week's plan is not shown.
-  TB.weekRefKey = () => { const d = new Date(); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return TB.dayKey(d); };
+  // On the weekend (Saturday and Sunday) the board already opens to the coming week (teacher asked), so last week's plan is not shown.
+  TB.weekRefKey = () => { const d = new Date(), wd = d.getDay(); if (wd === 6) d.setDate(d.getDate() + 2); else if (wd === 0) d.setDate(d.getDate() + 1); return TB.dayKey(d); };
   TB.computeCurIdx = () => {
     const tk = TB.weekRefKey();
     const idx = TB.plans.findIndex(p => !p.week || p.week <= tk);
