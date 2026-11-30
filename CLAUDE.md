@@ -13,6 +13,7 @@
 - Low maintenance. Has to survive a low-prep week.
 - No em dashes. Short labels. Big text for a projector.
 - Work step by step. Don't rework finished parts unless asked. Commit and push after each change.
+- When the teacher asks how to do something themselves, explain the steps on the dashboard; do not make the change in the repo unless they ask for that.
 - Original login-steps.html and login-practice.html stay untouched.
 
 ## Files
@@ -78,7 +79,7 @@ All five came with the copied board. Remove or replace as asked.
 - Week of Nov 9, 2026: all four grades have the same list (Typing Club first, link to typingclub.com with the teacher's own icon, then the copied Teach Your Monster, Login Practice, Classroom, TapLights, then Wiggle Pals, a link the teacher added, with the teacher's own icon) and blank Teacher Clarity words.
 - Week of Nov 16, 2026: all four grades review the quarter with Thanksgiving pixel art (link "Thanksgiving Review" to the teacher's Google Site, first in every list, then the Nov 9 buttons carried forward). Teacher Clarity written for all four grades; the teacher may reword them.
 - Specials tab added Nov 16, 2026: its list for that week is the carried-forward buttons without Thanksgiving Review, clarity blank. The teacher has not said yet what Specials does.
-- Week of Nov 30, 2026: Nov 16 buttons carried forward for every grade (Thanksgiving Review still first in 1st to 4th; drop it if the teacher says). 3rd grade clarity is the AI lesson (teacher's words, shortened so each box fits on the projector: about 3 lines max at 1920x1080, 2 at 1280x720); the other grades' clarity is blank until the teacher sends it. 3rd grade's list starts with "What is AI game" (link to the teacher's Google Site).
+- Week of Nov 30, 2026: Nov 16 buttons carried forward for every grade (Thanksgiving Review still first in 1st to 4th; the teacher hides it on the board with Edit, Hide all; do not remove it from plans.js). 3rd grade clarity is the AI lesson (teacher's words, shortened so each box fits on the projector: about 3 lines max at 1920x1080, 2 at 1280x720); the other grades' clarity is blank until the teacher sends it. 3rd grade's list starts with "What is AI game" (link to the teacher's Google Site).
 - That list came with the copied board. The teacher will say what goes on each grade.
 
 ## Teacher Clarity each week
