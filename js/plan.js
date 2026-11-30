@@ -95,6 +95,16 @@
   };
   // A second Slides or Canva box (same links accepted, its own link and button, saved as sl2_<grade>).
   EMB.sl2 = Object.assign({}, EMB.sl, { title: 'Slides or Canva 2', def: 'Slides 2' });
+  // Website box: any website or Google Site; its button opens the site in a new tab (saved as web_<grade>).
+  EMB.web = {
+    title: 'Website', def: 'Website', ph: 'Paste a website or Google Sites link', bad: 'That does not look like a website link.',
+    good: 'Link looks good. It opens in a new tab.',
+    icon: svgIcon('<circle cx="32" cy="32" r="22" fill="#1a73e8"/><path d="M10 32h44M32 10c-8 7-8 37 0 44M32 10c8 7 8 37 0 44" stroke="#fff" stroke-width="3" fill="none"/>'),
+    resolve(url) {
+      url = String(url || '').trim(); if (url && !/^[a-z]+:/i.test(url)) url = 'https://' + url;
+      return /^https?:\/\/[^\s.]+\.\S+$/.test(url) ? { tab: url } : null;
+    }
+  };
   TB.EMB = EMB;
   const EMB_KEYS = Object.keys(EMB);
   function embGet(k) { try { const v = JSON.parse(store.get(k + '_' + TB.grade, 'null')); if (v && typeof v === 'object') return { on: !!v.on, url: String(v.url || ''), label: String(v.label || '') }; } catch (e) {} return { on: false, url: '', label: '' }; }
