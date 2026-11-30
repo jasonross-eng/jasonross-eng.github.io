@@ -190,7 +190,6 @@ const PLANS = [
           know: ""
         },
         items: [
-          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
           { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
           { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
           { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
@@ -207,7 +206,6 @@ const PLANS = [
           know: ""
         },
         items: [
-          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
           { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
           { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
           { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
@@ -225,7 +223,6 @@ const PLANS = [
         },
         items: [
           { label: "What is AI game",    type: "link",  url: "https://sites.google.com/plsd.us/what-is-ai/what-is-ai" },
-          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
           { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
           { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
           { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
@@ -242,7 +239,6 @@ const PLANS = [
           know: ""
         },
         items: [
-          { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
           { label: "Typing Club",        type: "link",  url: "https://www.typingclub.com", icon: "icons/typingclub.png" },
           { label: "Teach Your Monster", type: "guide", guide: "2026-11-11-teach-your-monster", icon: "icons/tym.png" },
           { label: "Login Practice",     type: "steps", url: "login-practice.html", icon: "icons/practice.png" },
