@@ -202,9 +202,9 @@ const PLANS = [
       // ---------- 2nd grade ----------
       "2": {
         clarity: {
-          will: "",
-          so:   "",
-          know: ""
+          will: "use an AI helper safely and make smart pioneer choices on the Oregon Trail",
+          so:   "stay safe online, think for myself, and learn what pioneer life was like in 1848",
+          know: "I keep my info private, use kind words, and make 3 smart pioneer choices"
         },
         items: [
           { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
