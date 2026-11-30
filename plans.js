@@ -237,9 +237,9 @@ const PLANS = [
       // ---------- 4th grade ----------
       "4": {
         clarity: {
-          will: "",
-          so:   "",
-          know: ""
+          will: "use MagicSchool safely to test survival choices from Hatchet with clues from the book",
+          so:   "explain how Brian's choices help him survive and use AI responsibly",
+          know: "I keep my info private and explain my choices in full sentences with Hatchet clues"
         },
         items: [
           { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
