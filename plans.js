@@ -185,9 +185,9 @@ const PLANS = [
       // ---------- 1st grade ----------
       "1": {
         clarity: {
-          will: "",
-          so:   "",
-          know: ""
+          will: "give a robot step-by-step commands to move it through a maze on BotLogic",
+          so:   "practice putting directions in the right order, like a real coder",
+          know: "my robot reaches the goal and I can explain the commands I used"
         },
         items: [
           { label: "Thanksgiving Review", type: "link",  url: "https://sites.google.com/plsd.us/dynamicpixelmaththanksgivingvo/home" },
