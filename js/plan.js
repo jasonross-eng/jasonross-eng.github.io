@@ -82,10 +82,11 @@
       icon: svgIcon('<rect x="8" y="12" width="48" height="40" rx="6" fill="#f4b400"/><rect x="16" y="22" width="32" height="20" rx="2" fill="#fff"/>'),
       resolve(url) {
         url = String(url).trim();
+        // No rm=minimal on the embed, so Google's back / next bar shows (with it the teacher could only go forward).
         const g = url.match(/^https:\/\/docs\.google\.com\/presentation\/d\/(e\/)?([\w-]+)/);
         if (g) {
           const sl = url.match(/slide=(id\.[\w.]+)/);
-          return { src: 'https://docs.google.com/presentation/d/' + (g[1] || '') + g[2] + '/embed?start=false&loop=false&rm=minimal' + (sl ? '&slide=' + sl[1] : ''), tab: presentUrl(url) };
+          return { src: 'https://docs.google.com/presentation/d/' + (g[1] || '') + g[2] + '/embed?start=false&loop=false' + (sl ? '&slide=' + sl[1] : ''), tab: presentUrl(url) };
         }
         const c = url.match(/^https:\/\/(?:www\.)?canva\.com\/design\/([\w-]+)\/(?:([\w-]+)\/)?(?:view|watch|edit)/);
         if (c) return { src: 'https://www.canva.com/design/' + c[1] + '/' + (c[2] ? c[2] + '/' : '') + 'view?embed', tab: url };
