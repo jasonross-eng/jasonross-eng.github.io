@@ -377,7 +377,7 @@
         osc.connect(g); g.connect(outCtx.destination);
         osc.start(t0 + i * 0.07); osc.stop(t0 + i * 0.07 + 0.42);
       });
-      setDeaf(900);
+      setDeaf(2200);   // the mic ignores the room until the chime and its echo from the board speakers are gone
     }
     function playFanfare(){
       if (!effectiveSoundOn()) return;
@@ -394,7 +394,7 @@
         osc.connect(g); g.connect(outCtx.destination);
         osc.start(t0 + i * 0.11); osc.stop(t0 + i * 0.11 + 0.7);
       });
-      setDeaf(1600);
+      setDeaf(3200);   // same for the longer all-10 fanfare
     }
     function triggerLoudSound(){
       if (!effectiveSoundOn() || !cfg.onLoudSound) return;
