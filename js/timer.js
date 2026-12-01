@@ -195,6 +195,17 @@
   }
   $('plus').onclick = () => bump(60);
   $('minus').onclick = () => bump(-60);
+  // -1 / +1 right on the countdown shown on Teacher Clarity and Must Do / May Do (teacher asked Dec 1),
+  // so time can be taken away or given back without going to the board. If time was up, +1 starts it again.
+  document.querySelectorAll('.tmini').forEach(m => {
+    const mk = (txt, sec, label) => {
+      const b = document.createElement('button'); b.className = 'tadj'; b.textContent = txt; b.setAttribute('aria-label', label);
+      b.onclick = e => { e.stopPropagation(); const wasDone = timerEl.classList.contains('done'); bump(sec); if (wasDone && sec > 0) start(); };
+      return b;
+    };
+    m.insertBefore(mk('\u22121', -60, 'Take away 1 minute'), m.querySelector('b'));
+    m.insertBefore(mk('+1', 60, 'Add 1 minute'), m.querySelector('i'));
+  });
   paintTimer();
 
   /* ---------- noise meter ---------- */
