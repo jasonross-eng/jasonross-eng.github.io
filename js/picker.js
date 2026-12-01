@@ -416,8 +416,14 @@
       const l = pkClasses();
       let k = id ? l.find(x => x.id === id) : null;
       if (k) {
-        const added = names.length > k.n.length && k.n.every((x, i) => names[i] === x);   // only new names at the end
-        if (!added && k.n.join('\n') !== names.join('\n')) { k.used = []; k.last = ''; k.sat = []; k.seat = []; k.groups = []; }
+        // Keep who was picked, who sat and the groups when students are added, moved, removed or renamed elsewhere:
+        // each student's marks follow their name to its new place (removed students' marks drop off).
+        const free = new Map(); names.forEach((x, i) => { const key = x.toLowerCase(); if (!free.has(key)) free.set(key, []); free.get(key).push(i); });
+        const map = k.n.map(x => { const q = free.get(x.toLowerCase()); return q && q.length ? q.shift() : -1; });
+        const move = a => (Array.isArray(a) ? a : []).map(i => map[i]).filter(i => i !== undefined && i >= 0);
+        k.used = move(k.used); k.sat = move(k.sat); k.seat = move(k.seat);
+        k.groups = (k.groups || []).map(move).filter(g => g.length);
+        if (k.last && !names.some(x => x.toLowerCase() === String(k.last).toLowerCase())) k.last = '';
         k.t = t; k.n = names;
       }
       else { k = { id: 'c' + Date.now(), t, n: names, used: [], last: '', sat: [], seat: [], notes: '', nd: '', pts: 0, checks: {} }; l.push(k); }
