@@ -57,12 +57,13 @@
       .catch(() => { hpNet = 'down'; })
       .finally(hpPaint);
   }
-  function hpCurClass() { const k = TB.pkCur(TB.pkClasses(TB.grade), TB.grade); return { g: TB.grade, c: k ? k.id : 'none' }; }
+  // v = check number of the class list (no names), so the kiosk can tell when its kiosk file is out of date
+  function hpCurClass() { const k = TB.pkCur(TB.pkClasses(TB.grade), TB.grade); return { g: TB.grade, c: k ? k.id : 'none', v: k ? hpVer(k.n) : '' }; }
   function hpSendClass(force) {
-    const c = hpCurClass(), key = c.g + '|' + c.c;
+    const c = hpCurClass(), key = c.g + '|' + c.c + '|' + c.v;
     if (!force && key === hpSentCls) return;
     hpSentCls = key;
-    hpPost({ k: 'class', g: c.g, c: c.c });
+    hpPost({ k: 'class', g: c.g, c: c.c, v: c.v });
   }
   function hpLog(fn) {
     const l = jget('hplog', []); const v = Array.isArray(l) ? l : [];
