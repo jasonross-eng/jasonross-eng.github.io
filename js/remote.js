@@ -15,7 +15,11 @@
   ov.innerHTML = '<video playsinline></video><button class="tool remx" aria-label="Close video">Close</button><div class="remsnd" hidden>Tap for sound</div>';
   document.body.appendChild(ov);
   const vid = ov.querySelector('video');
-  function closeVideo() { vid.pause(); vid.removeAttribute('src'); vid.load(); ov.hidden = true; }
+  let safety = null;
+  function closeVideo() { clearTimeout(safety); vid.pause(); vid.removeAttribute('src'); vid.load(); ov.hidden = true; }
+  // backup: close shortly after the video's length even if the browser never says it ended (or it could not play)
+  vid.onloadedmetadata = () => { clearTimeout(safety); if (isFinite(vid.duration) && vid.duration > 0) safety = setTimeout(closeVideo, (vid.duration + 3) * 1000); };
+  vid.onerror = () => { closeVideo(); toast('The video could not play on this board'); };
   ov.querySelector('.remx').onclick = e => { e.stopPropagation(); closeVideo(); };
   ov.onclick = () => { if (vid.muted) { vid.muted = false; ov.querySelector('.remsnd').hidden = true; } };
   vid.onended = () => setTimeout(closeVideo, 600);
@@ -26,7 +30,7 @@
     try { await vid.play(); }
     catch (e) {   // the browser blocks sound until someone has tapped the board: play muted, a tap turns the sound on
       vid.muted = true; ov.querySelector('.remsnd').hidden = false;
-      try { await vid.play(); } catch (x) {}
+      try { await vid.play(); } catch (x) { closeVideo(); toast('The video could not play on this board'); }
     }
   }
   TB.remotePlay = playVideo;
