@@ -30,13 +30,14 @@
   if (fromLink.length >= 8) { try { localStorage.setItem('remkey', fromLink); } catch (e) {} }
   const key = fromLink.length >= 8 ? fromLink : saved;
   const $ = id => document.getElementById(id);
+  const sound = new URLSearchParams(location.search).get('a') === 'sound';   // ?a=sound plays the sound effect instead of the video
   async function send() {
     if (key.length < 8) { $('state').textContent = 'This link is not set up'; $('msg').textContent = 'On the board: More, Video remote. Scan the QR code there once with this phone.'; return; }
     $('state').textContent = 'Sending...'; $('again').hidden = true;
     try {
-      const r = await fetch('https://ntfy.sh/jre-rc-' + key, { method: 'POST', body: JSON.stringify({ k: 'play', t: Date.now() }) });
+      const r = await fetch('https://ntfy.sh/jre-rc-' + key, { method: 'POST', body: JSON.stringify({ k: sound ? 'sound' : 'play', t: Date.now() }) });
       if (!r.ok) throw 0;
-      $('state').textContent = '✅ Playing on the board'; $('msg').textContent = '';
+      $('state').textContent = sound ? '🔊 Sound on the board' : '✅ Playing on the board'; $('msg').textContent = '';
     } catch (e) {
       $('state').textContent = 'Could not reach the board'; $('msg').textContent = 'Check the Wi-Fi, then try again.';
     }

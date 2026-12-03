@@ -9,7 +9,7 @@
   const remKey = () => { let k = store.get('remkey', ''); if (!k) { k = Array.from({ length: 16 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join(''); store.set('remkey', k); } return k; };
   const remBase = () => location.origin + location.pathname.replace(/[^\/]*$/, '') + 'remote.html';
   const remUrl = () => remBase() + '?k=' + remKey();
-  let hasVideo = false, es = null, seen = new Set();
+  let hasVideo = false, hasSound = false, es = null, seen = new Set();
 
   // ---------- full-screen player ----------
   const ov = document.createElement('div'); ov.className = 'remov'; ov.hidden = true;
@@ -36,16 +36,27 @@
   }
   TB.remotePlay = playVideo;
 
+  // ---------- sound effect (a second tag: remote.html?a=sound), no picture, just the sound ----------
+  const snd = new Audio();
+  async function playSound() {
+    const data = await imgStore.get('remsound'); if (!data) { toast('No sound saved yet: More, Video remote'); return; }
+    if (TB.audio && TB.audio.isMuted && TB.audio.isMuted()) { toast('Board sound is muted'); return; }
+    snd.pause(); snd.src = data; snd.currentTime = 0;
+    try { await snd.play(); } catch (e) { toast('Tap the board once so it is allowed to play sounds'); }
+  }
+  TB.remoteSound = playSound;
+
   // ---------- listen for the phone ----------
   function listen() {
     if (es) { es.close(); es = null; }
-    if (!hasVideo || typeof EventSource === 'undefined') return;
+    if ((!hasVideo && !hasSound) || typeof EventSource === 'undefined') return;
     es = new EventSource(RELAY + 'jre-rc-' + remKey() + '/sse?since=' + Math.floor(Date.now() / 1000));
     es.onmessage = e => {
       let m, d; try { m = JSON.parse(e.data); if (m.event && m.event !== 'message') return; d = JSON.parse(m.message); } catch (x) { return; }
       if (seen.has(m.id)) return; seen.add(m.id);
       const fresh = !m.time || Date.now() / 1000 - m.time < 60;   // ignore old taps after a reconnect
       if (d && d.k === 'play' && fresh) playVideo();
+      if (d && d.k === 'sound' && fresh) playSound();
     };
   }
 
@@ -57,14 +68,35 @@
         '<p>Tap your phone to an NFC tag (or scan the QR code) and your video plays on this board. The video is saved on this board only, never on your website.</p>' +
         '<p><b>1. Pick the video</b></p><div class="r"><button class="tool" id="remPick">' + (hasVideo ? 'Change video' : 'Pick a video') + '</button>' +
         '<button class="tool" id="remPlay">Play now</button><button class="tool" id="remDel">Remove video</button><input type="file" id="remFile" accept="video/*" hidden></div><p id="remMsg"></p>' +
+        '<p><b>Sound effect</b> (a second tag)</p><div class="r"><button class="tool" id="sndPick">' + (hasSound ? 'Change sound' : 'Pick a sound') + '</button>' +
+        '<button class="tool" id="sndPlay">Play sound</button><button class="tool" id="sndDel">Remove sound</button><input type="file" id="sndFile" accept="audio/*" hidden></div><p id="sndMsg"></p>' +
         '<p><b>2. Your phone link</b> (keep it private: anyone with it can start the video)</p>' +
         '<div class="remqr" id="remQr"></div><p class="remurl" id="remUrl"></p><div class="r"><button class="tool" id="remCopy">Copy link</button></div>' +
         '<p>Scan this QR code once with your iPhone camera and open it. After that your phone remembers it, and the short address <b id="remShort"></b> works too.</p>' +
-        '<p><b>3. iPhone and NFC tag</b>: Shortcuts app, Automation, +, NFC, Scan your tag, Run Immediately, New Blank Automation, add Open URLs, and type the short address above.</p>';
+        '<p><b>3. iPhone and NFC tag</b>: Shortcuts app, Automation, +, NFC, Scan your tag, Run Immediately, New Blank Automation, add Open URLs, and type the short address above.</p>' +
+        '<p>For the sound effect, set up a second tag the same way with <b id="sndShort"></b></p>';
       $('remUrl').textContent = url;
       $('remShort').textContent = remBase().replace(/^https?:\/\//, '');
+      $('sndShort').textContent = remBase().replace(/^https?:\/\//, '') + '?a=sound';
       $('remQr').innerHTML = TB.qrSvg(url);
       $('remPlay').hidden = $('remDel').hidden = !hasVideo;
+      $('sndPlay').hidden = $('sndDel').hidden = !hasSound;
+      $('sndPick').onclick = () => $('sndFile').click();
+      $('sndFile').onchange = e => {
+        const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        if (f.size > 10 * 1024 * 1024) { $('sndMsg').textContent = 'That sound is too big (over 10 MB). Try a shorter one.'; return; }
+        $('sndMsg').textContent = 'Saving...';
+        const r = new FileReader();
+        r.onload = async () => {
+          const ok = await imgStore.set('remsound', r.result);
+          hasSound = !!ok; listen();
+          $('sndMsg').textContent = ok ? 'Sound saved on this board.' : 'Could not save the sound (board storage is full).';
+          if (ok) remDlg();
+        };
+        r.readAsDataURL(f);
+      };
+      $('sndPlay').onclick = () => playSound();
+      $('sndDel').onclick = async () => { if (!confirm('Remove the sound from this board?')) return; await imgStore.del('remsound'); hasSound = false; listen(); remDlg(); };
       $('remPick').onclick = () => $('remFile').click();
       $('remFile').onchange = e => {
         const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -86,5 +118,5 @@
   }
   if ($('remBtn')) $('remBtn').onclick = () => { $('moreMenu').classList.remove('show'); remDlg(); };
 
-  imgStore.get('remvideo').then(v => { hasVideo = !!v; listen(); });
+  Promise.all([imgStore.get('remvideo'), imgStore.get('remsound')]).then(([v, s]) => { hasVideo = !!v; hasSound = !!s; listen(); });
 })();
