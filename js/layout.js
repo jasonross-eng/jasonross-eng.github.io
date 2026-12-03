@@ -335,6 +335,7 @@
     ['embed2Btn', 'Embed website 2', 'tools'],
     ['imgBtn', 'Add a picture', 'tools'],
     ['noiseBtn', 'Noise meter', 'tools'],
+    ['remBtn', 'Video remote', 'tools'],
     ['fsBtn', 'Full screen', 'setup'],
     ['arrBtn', 'Arrange', 'setup'],
     ['barBtn', 'Hide top bar', 'setup'],
@@ -348,9 +349,9 @@
   // Cleaner default top bar with bigger touch targets: daily teaching controls on top, layout/setup in More
   const TB_DEFAULT = {
     order: ['pickBtn', 'scoreBtn', 'attnBtn', 'drawBtn', 'kbdBtn', 'muteBtn', 'startClass',
-      'pollBtn', 'hpBtn', 'diceBtn', 'qrBtn', 'embedBtn', 'embed2Btn', 'imgBtn', 'noiseBtn',
+      'pollBtn', 'hpBtn', 'diceBtn', 'qrBtn', 'embedBtn', 'embed2Btn', 'imgBtn', 'noiseBtn', 'remBtn',
       'fsBtn', 'arrBtn', 'barBtn', 'cwBtn', 'schedBtn', 'cdBtn', 'bgBtn', 'backupBtn', 'subBtn'],
-    more: ['pollBtn', 'hpBtn', 'diceBtn', 'qrBtn', 'embedBtn', 'embed2Btn', 'imgBtn', 'noiseBtn',
+    more: ['pollBtn', 'hpBtn', 'diceBtn', 'qrBtn', 'embedBtn', 'embed2Btn', 'imgBtn', 'noiseBtn', 'remBtn',
       'fsBtn', 'arrBtn', 'barBtn', 'cwBtn', 'schedBtn', 'cdBtn', 'bgBtn', 'backupBtn', 'subBtn']
   };
   function tbGet() {
