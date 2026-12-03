@@ -7,7 +7,8 @@
   const { $, store, imgStore, openDlg, closeDlg, toast } = TB;
   const RELAY = 'https://ntfy.sh/';
   const remKey = () => { let k = store.get('remkey', ''); if (!k) { k = Array.from({ length: 16 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join(''); store.set('remkey', k); } return k; };
-  const remUrl = () => location.origin + location.pathname.replace(/[^\/]*$/, '') + 'remote.html#' + remKey();
+  const remBase = () => location.origin + location.pathname.replace(/[^\/]*$/, '') + 'remote.html';
+  const remUrl = () => remBase() + '?k=' + remKey();
   let hasVideo = false, es = null, seen = new Set();
 
   // ---------- full-screen player ----------
@@ -58,8 +59,10 @@
         '<button class="tool" id="remPlay">Play now</button><button class="tool" id="remDel">Remove video</button><input type="file" id="remFile" accept="video/*" hidden></div><p id="remMsg"></p>' +
         '<p><b>2. Your phone link</b> (keep it private: anyone with it can start the video)</p>' +
         '<div class="remqr" id="remQr"></div><p class="remurl" id="remUrl"></p><div class="r"><button class="tool" id="remCopy">Copy link</button></div>' +
-        '<p><b>3. iPhone and NFC tag</b>: open the Shortcuts app, Automation, +, NFC, Scan your tag, then add the action Open URLs with this link and turn on Run Immediately. Or scan the QR code with the iPhone camera and add the page to your Home Screen.</p>';
+        '<p>Scan this QR code once with your iPhone camera and open it. After that your phone remembers it, and the short address <b id="remShort"></b> works too.</p>' +
+        '<p><b>3. iPhone and NFC tag</b>: Shortcuts app, Automation, +, NFC, Scan your tag, Run Immediately, New Blank Automation, add Open URLs, and type the short address above.</p>';
       $('remUrl').textContent = url;
+      $('remShort').textContent = remBase().replace(/^https?:\/\//, '');
       $('remQr').innerHTML = TB.qrSvg(url);
       $('remPlay').hidden = $('remDel').hidden = !hasVideo;
       $('remPick').onclick = () => $('remFile').click();

@@ -23,10 +23,15 @@
 <button id="again" hidden>Play again</button>
 <script>
 (function () {
-  const key = (location.hash || '').slice(1).replace(/[^a-z0-9]/g, '');
+  // The private code can come after ?k= or # in the link. The phone remembers it, so after the first time
+  // the short address jasonross-eng.github.io/remote.html works too (handy when a phone drops the end of a link).
+  const fromLink = ((new URLSearchParams(location.search).get('k')) || (location.hash || '').slice(1)).replace(/[^a-z0-9]/g, '');
+  let saved = ''; try { saved = localStorage.getItem('remkey') || ''; } catch (e) {}
+  if (fromLink.length >= 8) { try { localStorage.setItem('remkey', fromLink); } catch (e) {} }
+  const key = fromLink.length >= 8 ? fromLink : saved;
   const $ = id => document.getElementById(id);
   async function send() {
-    if (key.length < 8) { $('state').textContent = 'This link is not set up'; $('msg').textContent = 'On the board: More, Video remote. Use the link or QR code shown there.'; return; }
+    if (key.length < 8) { $('state').textContent = 'This link is not set up'; $('msg').textContent = 'On the board: More, Video remote. Scan the QR code there once with this phone.'; return; }
     $('state').textContent = 'Sending...'; $('again').hidden = true;
     try {
       const r = await fetch('https://ntfy.sh/jre-rc-' + key, { method: 'POST', body: JSON.stringify({ k: 'play', t: Date.now() }) });
