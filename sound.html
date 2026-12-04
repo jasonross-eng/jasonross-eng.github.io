@@ -30,8 +30,8 @@
   if (fromLink.length >= 8) { try { localStorage.setItem('remkey', fromLink); } catch (e) {} }
   const key = fromLink.length >= 8 ? fromLink : saved;
   const $ = id => document.getElementById(id);
-  // sound.html (a copy of this page) or ?a=sound plays the sound effect instead of the video
-  const sound = /sound\.html$/i.test(location.pathname) || new URLSearchParams(location.search).get('a') === 'sound';
+  // This page always plays the sound effect (it does not depend on how the address is typed: /sound, /sound.html, ...)
+  const sound = true;
   async function send() {
     if (key.length < 8) { $('state').textContent = 'This link is not set up'; $('msg').textContent = 'On the board: More, Video remote. Scan the QR code there once with this phone.'; return; }
     $('state').textContent = 'Sending...'; $('again').hidden = true;
