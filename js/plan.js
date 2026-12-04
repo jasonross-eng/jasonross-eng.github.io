@@ -780,9 +780,18 @@
     $('attn').classList.toggle('show', on);
     if (on) {
       $('attnWord').textContent = store.get('attnwords', 'Eyes on me!');
-      TB.audio.attnChime();
+      attnSound();
       attnT = setTimeout(() => attnShow(false), 15000);
     }
+  }
+  // Own sound (for example the teacher's recorded voice): saved on this board only (imgStore "attnsnd"), never in the repo.
+  let attnData = null; const attnAudio = new Audio();
+  imgStore.get('attnsnd').then(d => { attnData = d || null; });
+  function attnSound() {
+    if (!attnData) { TB.audio.attnChime(); return; }
+    if (TB.audio.isMuted && TB.audio.isMuted()) return;
+    attnAudio.pause(); attnAudio.src = attnData; attnAudio.currentTime = 0;
+    attnAudio.play().catch(() => TB.audio.attnChime());
   }
   TB.attnShow = attnShow;
   $('attnBtn').onclick = () => attnShow(true);
@@ -790,9 +799,28 @@
   $('attnEdit').onclick = e => {
     e.stopPropagation();
     attnShow(false);
-    openDlg('Attention words', body => {
+    openDlg('Attention words and sound', body => {
       body.innerHTML = '<p>Words shown when you tap Attention.</p>' +
-        '<div class="r"><input type="text" id="attnIn" maxlength="40" aria-label="Attention words"><button class="tool on" id="attnSave">Save</button></div>';
+        '<div class="r"><input type="text" id="attnIn" maxlength="40" aria-label="Attention words"><button class="tool on" id="attnSave">Save</button></div>' +
+        '<p><b>Sound</b>: <span id="attnSndNow">' + (attnData ? 'your own sound' : 'the chime') + '</span></p>' +
+        '<div class="r"><button class="tool" id="attnSndPick">' + (attnData ? 'Change sound' : 'Use my own sound') + '</button>' +
+        '<button class="tool" id="attnSndTest">Play it</button><button class="tool" id="attnSndDel"' + (attnData ? '' : ' hidden') + '>Back to the chime</button>' +
+        '<input type="file" id="attnSndFile" accept="audio/*,.m4a,.mp3,.wav" hidden></div><p id="attnSndMsg">A short sound file, like your voice saying the call. It is saved on this board only.</p>';
+      $('attnSndPick').onclick = () => $('attnSndFile').click();
+      $('attnSndTest').onclick = () => attnSound();
+      $('attnSndDel').onclick = async () => { await imgStore.del('attnsnd'); attnData = null; $('attnSndNow').textContent = 'the chime'; $('attnSndDel').hidden = true; $('attnSndPick').textContent = 'Use my own sound'; toast('Back to the chime'); };
+      $('attnSndFile').onchange = ev => {
+        const file = ev.target.files[0]; ev.target.value = ''; if (!file) return;
+        if (file.size > 5 * 1024 * 1024) { $('attnSndMsg').textContent = 'That file is too big (over 5 MB). Try a shorter recording.'; return; }
+        const r = new FileReader();
+        r.onload = async () => {
+          const ok = await imgStore.set('attnsnd', r.result);
+          if (!ok) { $('attnSndMsg').textContent = 'Could not save the sound (board storage is full).'; return; }
+          attnData = r.result; $('attnSndNow').textContent = 'your own sound'; $('attnSndDel').hidden = false; $('attnSndPick').textContent = 'Change sound';
+          $('attnSndMsg').textContent = 'Saved on this board. Tap Play it to hear it.';
+        };
+        r.readAsDataURL(file);
+      };
       $('attnIn').value = store.get('attnwords', 'Eyes on me!');
       const go = () => {
         const v = $('attnIn').value.trim().slice(0, 40);
