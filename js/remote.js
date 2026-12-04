@@ -77,7 +77,7 @@
         '<p>For the sound effect, set up a second tag the same way with <b id="sndShort"></b></p>';
       $('remUrl').textContent = url;
       $('remShort').textContent = remBase().replace(/^https?:\/\//, '');
-      $('sndShort').textContent = remBase().replace(/^https?:\/\//, '') + '?a=sound';
+      $('sndShort').textContent = remBase().replace(/^https?:\/\//, '').replace(/remote\.html$/, 'sound.html');
       $('remQr').innerHTML = TB.qrSvg(url);
       $('remPlay').hidden = $('remDel').hidden = !hasVideo;
       $('sndPlay').hidden = $('sndDel').hidden = !hasSound;
