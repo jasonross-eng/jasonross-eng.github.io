@@ -359,6 +359,7 @@ body.min-clock .cwpill { display:none !important; }
 @keyframes attnpulse { 50% { transform:scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .attnword { animation:none; } }
 .attn .tool { position:absolute; bottom:20px; right:20px; box-shadow:none; }
+.attn .tool.attnagain { position:static; font-size:min(4.5vh, 3vw); padding:1.4vh 3vw; border-radius:999px; background:#1d2433 !important; color:#fff !important; }
 
 /* ---------- timer labels ---------- */
 .tmini { display:none; align-items:center; gap:.4em; background:var(--card); border-radius:999px; padding:.1em .7em .1em .8em; position:relative; overflow:hidden;

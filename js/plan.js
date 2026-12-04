@@ -795,7 +795,9 @@
   }
   TB.attnShow = attnShow;
   $('attnBtn').onclick = () => attnShow(true);
-  $('attn').onclick = e => { if (e.target !== $('attnEdit')) attnShow(false); };
+  $('attn').onclick = e => { if (e.target !== $('attnEdit') && e.target !== $('attnAgain')) attnShow(false); };
+  // Play again: repeats the sound and keeps the screen up for another 15 s
+  $('attnAgain').onclick = e => { e.stopPropagation(); attnSound(); clearTimeout(attnT); attnT = setTimeout(() => attnShow(false), 15000); };
   $('attnEdit').onclick = e => {
     e.stopPropagation();
     attnShow(false);
