@@ -45,7 +45,12 @@
     $('again').hidden = false;
   }
   $('again').onclick = send;
-  send();
+  // Only a real tap of the tag (a new page load) sends. When Safari reloads an old tab or goes Back to it,
+  // do not send again by itself (that could start the video or sound when another tag was tapped).
+  let nav = ''; try { nav = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
+  if (nav === 'reload' || nav === 'back_forward') { $('state').textContent = sound ? 'Sound remote' : 'Video remote'; $('msg').textContent = 'Tap the button to send it again.'; $('again').hidden = false; }
+  else send();
+  window.addEventListener('pageshow', e => { if (e.persisted) { $('state').textContent = sound ? 'Sound remote' : 'Video remote'; $('msg').textContent = 'Tap the button to send it again.'; $('again').hidden = false; } });
 })();
 </script>
 </body>
